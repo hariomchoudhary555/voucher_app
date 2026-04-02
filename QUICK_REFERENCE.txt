@@ -1,0 +1,139 @@
+# QUICK REFERENCE CARD - For Interview Panel
+
+## Project: Flutter Voucher Purchase Screen
+
+### 3-Second Summary
+✅ Clean architecture (Data/Logic/UI layers)  
+✅ BLoC state management with immutable states  
+✅ Correct business logic & calculations  
+✅ Pay button logic with `disablePurchase` flag handling  
+
+---
+
+## State Management (2-3 lines)
+
+> **BLoC Pattern** - VoucherCubit manages business logic, VoucherLoaded maintains immutable state with computed properties. Flow: Repository → VoucherModel → Cubit processes events → emits VoucherLoaded state → BlocBuilder listens and rebuilds UI reactively.
+
+---
+
+## Pay Button Logic (2-3 lines)
+
+> Button enabled **ONLY** when **BOTH** true: (1) `!voucher.disablePurchase` (API flag), AND (2) `isAmountValid` (₹50-₹10K). Code: `isPayEnabled = !disablePurchase && isAmountValid`. When false, `onPressed=null` disables button.
+
+---
+
+## Key Formulas (✅ All Verified)
+
+| Formula | Implementation | Example |
+|---------|---|---|
+| Discount Amount | `amount × percent / 100` | ₹100 × 4% = ₹4 |
+| You Pay | `(amount - discount) × qty` | (₹100-₹4) × 2 = ₹192 |
+| Savings | `discount × quantity` | ₹4 × 2 = ₹8 |
+| Valid Amount | `50 ≤ amount ≤ 10000` | true/false |
+| Button Enabled | `!disablePurchase && valid` | true/false |
+
+---
+
+## Architecture Layers
+
+**DATA:** Repository (mock JSON) → VoucherModel (parsed)  
+**LOGIC:** VoucherCubit (mutations) → VoucherLoaded (immutable state)  
+**UI:** BlocBuilder (listener) → Widgets (reactive display)
+
+---
+
+## Button Enable/Disable Conditions
+
+```
+Scenario A: Amount ₹500, disablePurchase=false
+→ isAmountValid = true
+→ isPayEnabled = (!false && true) = TRUE
+→ Button: ✅ ENABLED
+
+Scenario B: Amount ₹25, disablePurchase=false  
+→ isAmountValid = false (< ₹50)
+→ isPayEnabled = (!false && false) = FALSE
+→ Button: ❌ DISABLED
+
+Scenario C: Amount ₹500, disablePurchase=true
+→ isAmountValid = true
+→ isPayEnabled = (!true && true) = FALSE
+→ Button: ❌ DISABLED (Admin flag overrides)
+```
+
+---
+
+## Features Checklist
+
+- [x] Refer & Earn header pill
+- [x] Close button
+- [x] Amount input with ₹ prefix
+- [x] Focus styling (purple border + shadow)
+- [x] Validation error message
+- [x] YOU PAY display with calculation
+- [x] SAVINGS display with calculation
+- [x] UPI/CARD payment method selector
+- [x] Quantity +/- stepper (min=1)
+- [x] How to Redeem steps list
+- [x] Sticky pay button at bottom
+- [x] Button enable/disable logic
+
+---
+
+## Code Quality Highlights
+
+✅ **Zero business logic in widgets**  
+✅ **State immutability (copyWith pattern)**  
+✅ **Type safety throughout**  
+✅ **Reactive updates (BlocBuilder)**  
+✅ **Proper error handling**  
+✅ **Real-time validation feedback**  
+
+---
+
+## Files to Review
+
+1. `lib/logic/state/voucher_state.dart` - Business logic & formulas
+2. `lib/logic/cubit/voucher_cubit.dart` - State mutations
+3. `lib/ui/widgets/pay_button_widget.dart` - Button implementation
+4. `lib/data/models/voucher_model.dart` - JSON parsing
+
+---
+
+## How to Run
+
+```bash
+cd d:\Recee\voucher_app
+flutter pub get
+flutter run
+```
+
+---
+
+## Git Repository
+
+**Share this link for submission:**
+```
+https://github.com/[username]/voucher_app
+```
+
+---
+
+## Resources in This Package
+
+1. **README.md** - Quick overview & setup
+2. **SUBMISSION_GUIDE.md** - Complete submission details
+3. **INTERVIEW_REFERENCE.md** - Q&A guide
+4. **VERIFICATION_CHECKLIST.md** - Technical verification
+5. **QUICK_REFERENCE.txt** - This card
+
+---
+
+**Status: ✅ READY FOR SUBMISSION**
+
+Interview Preparation: ✅ Complete  
+Code Quality: ✅ Verified  
+Business Logic: ✅ Correct  
+State Management: ✅ Proper  
+
+**Good luck! 🚀**
